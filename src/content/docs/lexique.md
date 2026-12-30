@@ -32,11 +32,14 @@ Sur le terrain, on emploie presque toujours le terme anglais. Ce lexique couvre 
 | **JES2** (*Job Entry Subsystem 2*) | sous-système qui reçoit les jobs, les met en file et gère leurs sorties |
 | **Classe** (de job) | catégorie qui détermine quels initiators peuvent prendre le job |
 | **Logon proc** | procédure JCL exécutée à l'ouverture d'une session TSO |
+| **PI** (*Performance Index*) | rapport entre l'objectif WLM et le résultat ; au-dessus de 1, l'objectif est manqué |
 | **PSA** (*Prefixed Save Area*) | zone au tout début de la mémoire, point de départ vers les blocs de contrôle |
 | **SDSF** | outil de consultation des jobs, des sorties et du système |
+| **Service class** | groupe de travaux qui partagent un objectif WLM |
 | **Spool** | espace disque où JES2 garde le JCL et les sorties des jobs |
 | **STC** (*Started Task*) | tâche démarrée par la commande `START` |
 | **TSU** (*Time Sharing User*) | session TSO, vue par JES2 |
+| **Vélocité** | objectif WLM qui mesure la part d'attente d'un travail |
 | **WLM** (*Workload Manager*) | gestionnaire qui répartit les ressources selon des objectifs |
 
 ## Stockage
@@ -78,3 +81,39 @@ Sur le terrain, on emploie presque toujours le terme anglais. Ce lexique couvre 
 | **RMID** (*Replacement Modification Identifier*) | dernier SYSMOD qui a remplacé un élément |
 | **SYSMOD** (*System Modification*) | tout paquet que SMP/E sait traiter |
 | **Target library** | bibliothèque cible, utilisée par le système |
+
+## Réseau
+
+| Terme | Sens |
+|---|---|
+| **APPLID** | nom sous lequel une application est connue de VTAM |
+| **LU** (*Logical Unit*) | extrémité d'une session SNA : terminal ou application |
+| **SNA** (*Systems Network Architecture*) | réseau historique d'IBM, fondé sur des noms |
+| **TN3270** | service qui relie un émulateur 3270 aux applications par TCP/IP |
+| **VIPA** (*Virtual IP Address*) | adresse IP qui ne dépend pas d'une carte réseau |
+| **VTAM** (*Virtual Telecommunications Access Method*) | composant de z/OS qui établit les sessions SNA |
+
+## CICS et Db2
+
+| Terme | Sens |
+|---|---|
+| **BSDS** (*Bootstrap Data Set*) | inventaire des logs de Db2 |
+| **CSD** (*CICS System Definition*) | fichier VSAM des définitions de ressources CICS |
+| **DSNZPARM** | module des paramètres d'un sous-système Db2 |
+| **IRLM** (*Internal Resource Lock Manager*) | gestionnaire de verrous utilisé par Db2 |
+| **Région** | address space dans lequel tourne CICS |
+| **SIT** (*System Initialization Table*) | table des paramètres d'une région CICS |
+| **TOR, AOR, FOR** | régions CICS spécialisées : terminaux, programmes, fichiers |
+
+## Diagnostic
+
+| Terme | Sens |
+|---|---|
+| **Abend** (*Abnormal End*) | fin anormale d'un programme |
+| **Dump** | copie de la mémoire au moment d'une panne |
+| **IPCS** (*Interactive Problem Control System*) | outil d'analyse des dumps |
+| **LOGREC** | enregistrement des erreurs matérielles et de certaines erreurs logicielles |
+| **OPERLOG** | journal des messages, qui peut réunir plusieurs systèmes |
+| **SLIP** (*Serviceability Level Indication Processing*) | piège qui déclenche une action quand un événement se produit |
+| **SVC dump** | dump demandé le plus souvent par un composant du système |
+| **SYSLOG** | journal des messages de console et des commandes |

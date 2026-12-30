@@ -20,6 +20,10 @@ export default defineConfig({
 						'comprendre/catalogue',
 						'comprendre/smpe',
 						'comprendre/racf',
+						'comprendre/wlm',
+						'comprendre/reseau',
+						'comprendre/cics-db2',
+						'comprendre/diagnostic',
 					],
 				},
 				{
