@@ -22,6 +22,7 @@ export default defineConfig({
 						'comprendre/smpe',
 						'comprendre/racf',
 						'comprendre/wlm',
+						'comprendre/smf-rmf',
 						'comprendre/reseau',
 						'comprendre/cics-db2',
 						'comprendre/diagnostic',

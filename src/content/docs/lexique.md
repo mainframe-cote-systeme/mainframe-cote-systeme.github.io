@@ -34,8 +34,10 @@ Sur le terrain, on emploie presque toujours le terme anglais. Ce lexique couvre 
 | **Logon proc** | procédure JCL exécutée à l'ouverture d'une session TSO |
 | **PI** (*Performance Index*) | mesure de l'atteinte d'un objectif WLM : réel ÷ objectif pour un temps de réponse, objectif ÷ réel pour une vélocité ; au-dessus de 1, l'objectif est manqué |
 | **PSA** (*Prefixed Save Area*) | zone au tout début de la mémoire, point de départ vers les blocs de contrôle |
+| **RMF** (*Resource Measurement Facility*) | mesure l'usage des ressources et ce qui fait attendre les travaux |
 | **SDSF** | outil de consultation des jobs, des sorties et du système |
 | **Service class** | groupe de travaux qui partagent un objectif WLM |
+| **SMF** (*System Management Facilities*) | journal des enregistrements d'activité de z/OS et des produits |
 | **Spool** | espace disque où JES2 garde le JCL et les sorties des jobs |
 | **STC** (*Started Task*) | tâche démarrée par la commande `START` |
 | **TSU** (*Time Sharing User*) | session TSO, vue par JES2 |
@@ -47,6 +49,7 @@ Sur le terrain, on emploie presque toujours le terme anglais. Ce lexique couvre 
 | Terme | Sens |
 |---|---|
 | **Alias** | nom du catalogue maître qui renvoie vers un catalogue utilisateur |
+| **EXCP** (*Execute Channel Program*) | demande d'entrée-sortie ; son décompte mesure l'activité d'un job sur ses fichiers |
 | **Extent** | zone de pistes contiguës occupée par un fichier |
 | **BCS** (*Basic Catalog Structure*) | partie du catalogue qui associe un nom de fichier à un volume |
 | **HLQ** (*High-Level Qualifier*) | premier qualifiant d'un nom de fichier |

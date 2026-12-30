@@ -112,7 +112,7 @@ Si tes droits le permettent, écrire dans la colonne `SrvClass` envoie une vraie
 « Mon job est lent, montez sa priorité » ne donne aucune prise. Ces questions en donnent :
 
 1. Dans quelle service class est-il ? Est-ce celle prévue ?
-2. L'objectif de cette classe est-il atteint à cette heure-là ?
+2. L'objectif de cette classe est-il atteint à cette heure-là ? [RMF](/comprendre/smf-rmf/) donne la réponse.
 3. Qu'attend le job : le processeur, le disque, un initiator, un fichier tenu par un autre job ?
 
 Si le job attend un fichier tenu par un autre, un meilleur objectif ne libérera pas ce fichier.
