@@ -102,7 +102,16 @@ TSO NETSTAT PORTLIST (PORT 23     à qui le port 23 est réservé
 
 L'absence de parenthèse fermante est normale. Sous z/OS UNIX, les équivalents sont `netstat -h` et `netstat -o`.
 
-Selon les droits et la configuration de ta session, la commande peut être refusée. Évite d'afficher toutes les connexions d'un gros système : la liste peut être très longue.
+Évite d'afficher toutes les connexions d'un gros système : la liste peut être très longue.
+
+:::note[Et si tu obtiens un abend S306 ?]
+Tu n'as rien cassé. Le programme a été trouvé, mais z/OS a refusé de le charger. Regarde le **code raison** dans la log de ta session TSO, avec SDSF :
+
+- `30` : le programme est protégé par RACF, et tu n'y as pas droit. Un message `ICH408I` avec `CL(PROGRAM)` le confirme ;
+- `0C` : une bibliothèque de ta session n'est pas autorisée APF.
+
+Dans le premier cas, c'est un choix du site. La commande z/OS UNIX est un autre programme, avec ses propres contrôles : elle peut rester ouverte.
+:::
 
 Pour connaître le nom de terminal que TN3270 t'a prêté, ce petit REXX suffit :
 
@@ -123,5 +132,7 @@ Reconnecte-toi et relance-le : le nom peut changer.
 
 - [L'instruction PORT, IBM](https://www.ibm.com/docs/en/zos/3.2.0?topic=statements-port-statement)
 - [La commande NETSTAT, IBM](https://www.ibm.com/docs/en/zos/3.1.0?topic=commands-netstat-command)
+- [z/OS Communications Server: IP Configuration Guide, pour le contrôle d'accès à Netstat (PDF)](https://www.ibm.com/docs/en/SSLTBW_3.2.0/pdf/halz002_v3r2.pdf)
+- [z/OS MVS System Codes, pour les codes raison de S306 (PDF)](https://www.ibm.com/docs/en/SSLTBW_3.1.0/pdf/ieah700_v3r1.pdf)
 - [Configurer VTAM pour le serveur TN3270E, IBM](https://www.ibm.com/support/pages/how-does-vtam-need-be-configured-support-tn3270e-server)
 - [z/OS Communications Server: IP Configuration Reference (PDF)](https://www.ibm.com/docs/en/SSLTBW_3.2.0/pdf/halz001_v3r2.pdf)
