@@ -1,6 +1,9 @@
 ---
 title: L'IPL, un jeu de piste
 description: Comment z/OS démarre, du LOADPARM aux sous-systèmes, en suivant la chaîne des fichiers de paramètres.
+head:
+  - tag: title
+    content: "IPL z/OS : comprendre le démarrage du mainframe | Mainframe côté système"
 ---
 
 Quand ton job tourne, tout est déjà en place : le catalogue, JES2, les bibliothèques, Db2. L'**IPL** (*Initial Program Load*) est l'opération qui construit tout cela. C'est le démarrage de z/OS.
@@ -34,7 +37,15 @@ Avec le LOADPARM `0A80P1`, z/OS cherche donc le membre `LOADP1` sur le disque `0
 
 ## 2. `LOADxx` : où se trouve tout le reste
 
-z/OS cherche ce membre dans `SYS0.IPLPARM`, puis `SYS1.IPLPARM`, et ainsi de suite jusqu'à `SYS9.IPLPARM`, puis dans `SYS1.PARMLIB`. Il lit directement le disque, sans catalogue.
+z/OS cherche ce membre dans cet ordre, en lisant directement les disques, sans catalogue :
+
+1. `SYS0.IPLPARM` à `SYS9.IPLPARM`, sur le disque de l'IODF ;
+2. `SYS1.PARMLIB`, sur le disque de l'IODF ;
+3. `SYS1.PARMLIB`, sur la sysres.
+
+:::caution[Il cherche une bibliothèque, pas un membre]
+La recherche s'arrête à la **première bibliothèque trouvée**. Si `LOADxx` n'y est pas, z/OS ne regarde pas dans la suivante : il s'arrête dans un état d'attente (*wait state*). Un `SYS0.IPLPARM` créé sans y placer le bon membre peut donc empêcher le démarrage.
+:::
 
 Voici un exemple simplifié, avec des noms fictifs. Dans un vrai membre, les colonnes sont fixes.
 
@@ -92,9 +103,16 @@ C'est seulement là qu'un `SUBMIT` peut fonctionner.
 
 Ces deux commandes affichent le résultat de la chaîne. Elles se lancent depuis SDSF, si tu as le droit d'émettre des commandes système :
 
+Le `LOADxx` utilisé, les suffixes `IEASYS` et la date de l'IPL :
+
 ```text
-/D IPLINFO     le LOADxx utilisé, les suffixes IEASYS et la date de l'IPL
-/D PARMLIB     la liste des PARMLIB, dans l'ordre
+/D IPLINFO
+```
+
+La liste des PARMLIB, dans l'ordre :
+
+```text
+/D PARMLIB
 ```
 
 ## À retenir

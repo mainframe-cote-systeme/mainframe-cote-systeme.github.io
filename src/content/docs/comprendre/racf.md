@@ -1,6 +1,9 @@
 ---
 title: Lire un refus RACF
 description: Utilisateur, ressource, niveau. Comment RACF décide, et comment comprendre un message ICH408I.
+head:
+  - tag: title
+    content: "RACF : comprendre un refus et le message ICH408I | Mainframe côté système"
 ---
 
 Ton job s'arrête en `S913` et la log affiche `ICH408I`. Côté développeur, c'est un mur. Côté système, c'est une réponse précise, avec tout ce qu'il faut pour comprendre.
@@ -84,9 +87,16 @@ L'administrateur peut aussi rafraîchir les profils pour tout le système.
 
 ## À observer toi-même
 
+Ton profil, tes groupes et tes attributs :
+
 ```text
-TSO LISTUSER                                ton profil, tes groupes, tes attributs
-TSO LISTDSD DA('MONUSER.JCL') GENERIC       le profil générique qui protège ce fichier
+TSO LISTUSER
+```
+
+Le profil générique qui protège un fichier :
+
+```text
+TSO LISTDSD DA('MONUSER.JCL') GENERIC
 ```
 
 Selon tes droits, la seconde commande peut masquer la liste d'accès ou être refusée.

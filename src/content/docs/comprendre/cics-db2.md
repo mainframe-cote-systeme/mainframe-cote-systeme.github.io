@@ -1,6 +1,9 @@
 ---
 title: CICS et Db2, vus de l'autre côté
 description: Address spaces, paramètres, définitions, journal. Ce qui existe avant ton premier EXEC CICS, et ce qui se passe après une panne.
+head:
+  - tag: title
+    content: "CICS et Db2 côté système : SIT, CSD, DSNZPARM, logs | Mainframe côté système"
 ---
 
 Tu écris `EXEC CICS READ` ou `EXEC SQL SELECT` depuis des années. Côté développeur, CICS et Db2 sont des services qui répondent. Côté système, ce sont des programmes qu'il faut démarrer, paramétrer et savoir relever après une chute.
@@ -47,7 +50,7 @@ La **SIT** (*System Initialization Table*) contient les réglages de la région.
 
 ## Les définitions
 
-Tu livres un programme `CLIPGM` et une transaction `CLI1`. Pour CICS, ils n'existent pas tant que personne ne les a définis dans le **CSD** (*CICS System Definition*), un fichier VSAM.
+Tu livres un programme `CLIPGM` et une transaction `CLI1`. Pour CICS, ils n'existent pas tant qu'ils n'ont pas de définition. Le plus souvent, elle se trouve dans le **CSD** (*CICS System Definition*), un fichier VSAM.
 
 L'opération se fait en deux temps :
 
@@ -57,6 +60,10 @@ CEDA INSTALL ...    la charge dans la région qui tourne
 ```
 
 Une définition présente dans le CSD, mais pas installée, reste sans effet. C'est une cause classique de « pourtant, je l'ai définie ».
+
+:::note[Et si un programme marche sans définition ?]
+Le site a peut-être activé l'**autoinstall** : au premier appel, CICS crée lui-même la définition du programme. Pour les programmes, cette fonction est désactivée par défaut (`PGAIPGM=INACTIVE`). Des définitions peuvent aussi être livrées avec l'application, dans un *bundle*. Demande quelle méthode ton site utilise.
+:::
 
 Côté Db2, `CREATE TABLE` fait les deux à la fois : l'objet est créé et décrit dans le catalogue, les tables `SYSIBM`. Ce catalogue n'a rien à voir avec [celui des fichiers](/comprendre/catalogue/). Les deux se rejoignent pourtant : les données de Db2 sont rangées dans des fichiers VSAM, eux-mêmes catalogués.
 
@@ -133,5 +140,6 @@ Reste sur `INQUIRE`, qui affiche. `SET` modifie la région pour tout le monde.
 - [Redémarrage de Db2, lecture vers l'arrière, IBM](https://www.ibm.com/docs/en/SSEPEK_13.0.0/admin/src/tpc/db2z_restartbackwardlogrecovery.html)
 - [Db2 13 for z/OS: Managing Performance, pour l'écriture des logs (PDF)](https://www.ibm.com/docs/en/SSEPEK_13.0.0/pdf/db2z_13_perfbook.pdf)
 - [La commande SET SYSPARM, IBM](https://www.ibm.com/docs/en/db2-for-zos/13?topic=commands-set-sysparm-db2)
+- [CICS, référence des paramètres de démarrage, dont PGAIPGM (PDF)](https://www.ibm.com/docs/en/SSJL4D_6.x/pdf/sit-reference_pdf.pdf)
 - [Paramètres de démarrage de CICS, IBM](https://www.ibm.com/docs/en/cics-ts/6.x?topic=regions-overriding-system-initialization-parameters-during-startup)
 - [CICS Recovery and Restart Guide, version 4.2 (PDF)](https://publibfp.dhe.ibm.com/epubs/pdf/dfht2e01.pdf)

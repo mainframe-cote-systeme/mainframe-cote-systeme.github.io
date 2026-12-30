@@ -10,6 +10,7 @@ export default defineConfig({
 			title: 'Mainframe côté système',
 			description: "Comprendre l'ingénierie système z/OS, en français, quand on vient du développement.",
 			locales: { root: { label: 'Français', lang: 'fr' } },
+			lastUpdated: true,
 			customCss: ['./src/styles/theme.css'],
 			sidebar: [
 				{
@@ -29,7 +30,7 @@ export default defineConfig({
 				},
 				{
 					label: 'Manipuler',
-					items: ['manipuler/session-tso', 'manipuler/concatenation'],
+					items: ['manipuler/session-tso', 'manipuler/concatenation', 'manipuler/premier-message'],
 				},
 				{
 					label: 'Repères',

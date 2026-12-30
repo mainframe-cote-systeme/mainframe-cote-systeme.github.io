@@ -1,6 +1,9 @@
 ---
 title: Un abend, et après ?
 description: Lire un code, choisir le bon dump, tendre un piège à une panne qui ne revient pas sur commande.
+head:
+  - tag: title
+    content: "Diagnostic z/OS : abend, dump, IPCS et SLIP | Mainframe côté système"
 ---
 
 `S0C7` : tu sais quoi faire, tu cherches un champ numérique mal rempli. `S522` ou `S306`, c'est moins évident. Et quand c'est un composant de z/OS qui tombe, il n'y a plus de source COBOL à relire.

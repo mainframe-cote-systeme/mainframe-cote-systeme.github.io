@@ -32,7 +32,7 @@ Sur le terrain, on emploie presque toujours le terme anglais. Ce lexique couvre 
 | **JES2** (*Job Entry Subsystem 2*) | sous-système qui reçoit les jobs, les met en file et gère leurs sorties |
 | **Classe** (de job) | catégorie qui détermine quels initiators peuvent prendre le job |
 | **Logon proc** | procédure JCL exécutée à l'ouverture d'une session TSO |
-| **PI** (*Performance Index*) | rapport entre l'objectif WLM et le résultat ; au-dessus de 1, l'objectif est manqué |
+| **PI** (*Performance Index*) | mesure de l'atteinte d'un objectif WLM : réel ÷ objectif pour un temps de réponse, objectif ÷ réel pour une vélocité ; au-dessus de 1, l'objectif est manqué |
 | **PSA** (*Prefixed Save Area*) | zone au tout début de la mémoire, point de départ vers les blocs de contrôle |
 | **SDSF** | outil de consultation des jobs, des sorties et du système |
 | **Service class** | groupe de travaux qui partagent un objectif WLM |
@@ -48,11 +48,13 @@ Sur le terrain, on emploie presque toujours le terme anglais. Ce lexique couvre 
 |---|---|
 | **Alias** | nom du catalogue maître qui renvoie vers un catalogue utilisateur |
 | **Extent** | zone de pistes contiguës occupée par un fichier |
+| **BCS** (*Basic Catalog Structure*) | partie du catalogue qui associe un nom de fichier à un volume |
 | **HLQ** (*High-Level Qualifier*) | premier qualifiant d'un nom de fichier |
 | **Master catalog** | catalogue maître, point d'entrée du système |
 | **Routine ACS** (*Automatic Class Selection*) | règle qui attribue les classes SMS à un nouveau fichier |
 | **SMS** (*Storage Management Subsystem*) | gestion automatique du stockage |
 | **User catalog** | catalogue utilisateur, qui regroupe les fichiers d'un ou plusieurs HLQ |
+| **VVDS** (*VSAM Volume Data Set*) | caractéristiques des fichiers VSAM et SMS d'un volume |
 | **VTOC** (*Volume Table Of Contents*) | table des fichiers présents sur un volume |
 
 ## Sécurité
@@ -80,6 +82,7 @@ Sur le terrain, on emploie presque toujours le terme anglais. Ce lexique couvre 
 | **RESTORE** | retire un SYSMOD appliqué mais pas encore accepté |
 | **RMID** (*Replacement Modification Identifier*) | dernier SYSMOD qui a remplacé un élément |
 | **SYSMOD** (*System Modification*) | tout paquet que SMP/E sait traiter |
+| **UMID** (*Update Modification Identifier*) | SYSMOD qui a modifié un élément depuis son dernier remplacement |
 | **Target library** | bibliothèque cible, utilisée par le système |
 
 ## Réseau
@@ -97,6 +100,7 @@ Sur le terrain, on emploie presque toujours le terme anglais. Ce lexique couvre 
 
 | Terme | Sens |
 |---|---|
+| **Autoinstall** | création automatique d'une définition par CICS au premier usage |
 | **BSDS** (*Bootstrap Data Set*) | inventaire des logs de Db2 |
 | **CSD** (*CICS System Definition*) | fichier VSAM des définitions de ressources CICS |
 | **DSNZPARM** | module des paramètres d'un sous-système Db2 |
@@ -126,6 +130,7 @@ Sur le terrain, on emploie presque toujours le terme anglais. Ce lexique couvre 
 | Terme | Sens |
 |---|---|
 | **Abend** (*Abnormal End*) | fin anormale d'un programme |
+| **Code raison** | précision ajoutée à un code abend, qui distingue ses différentes causes |
 | **Dump** | copie de la mémoire au moment d'une panne |
 | **IPCS** (*Interactive Problem Control System*) | outil d'analyse des dumps |
 | **LOGREC** | enregistrement des erreurs matérielles et de certaines erreurs logicielles |

@@ -1,6 +1,9 @@
 ---
 title: Qui passe en premier ?
 description: WLM ne distribue pas des priorités fixes. Il poursuit des objectifs, et choisit qui sacrifier quand la machine sature.
+head:
+  - tag: title
+    content: "WLM z/OS : service class, vélocité et importance | Mainframe côté système"
 ---
 
 Il est 9 h. Les conseillers ouvrent leurs écrans CICS, un batch en retard tourne encore, et tu lances une compilation. Tout le monde veut le processeur en même temps. Qui l'obtient ?

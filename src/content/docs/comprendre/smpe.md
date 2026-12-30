@@ -1,6 +1,9 @@
 ---
 title: SMP/E expliqué avec Windows Update
 description: RECEIVE, APPLY, RESTORE et ACCEPT, l'outil qui installe et corrige les logiciels z/OS, à partir d'une comparaison familière.
+head:
+  - tag: title
+    content: "SMP/E : RECEIVE, APPLY, ACCEPT expliqués simplement | Mainframe côté système"
 ---
 
 Tu as déjà subi Windows Update. Tu connais donc la moitié de **SMP/E** (*System Modification Program/Extended*), l'outil qui installe et corrige z/OS, CICS, Db2 ou le compilateur COBOL.
@@ -83,12 +86,13 @@ Chaque commande fait donc deux choses : elle copie du contenu et met à jour une
 
 ## Suivre un module
 
-Pour chaque module, la zone TARGET garde deux identifiants :
+Pour chaque module, la zone TARGET garde trois sortes d'identifiants :
 
 - le **FMID** : le produit auquel il appartient ;
-- le **RMID** : le dernier SYSMOD qui l'a remplacé.
+- le **RMID** : le dernier SYSMOD qui l'a **remplacé** en entier ;
+- les **UMID** : les SYSMOD qui l'ont seulement **modifié** depuis ce remplacement. Il n'y en a pas toujours.
 
-Si les deux sont identiques, aucun correctif n'a remplacé le module depuis l'installation du produit. Sinon, le RMID donne le numéro de la PTF en cause. C'est souvent la première information demandée par le support IBM.
+Si le FMID et le RMID sont identiques, aucun correctif n'a remplacé le module depuis l'installation du produit. Sinon, le RMID désigne le SYSMOD en cause : souvent une PTF, mais aussi parfois un correctif provisoire ou une modification du site, un *USERMOD*. C'est souvent la première information demandée par le support IBM.
 
 ## Là où la comparaison s'arrête
 

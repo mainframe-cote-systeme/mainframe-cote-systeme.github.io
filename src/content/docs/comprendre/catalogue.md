@@ -1,6 +1,9 @@
 ---
 title: Un nom de fichier n'est pas une adresse
 description: Catalogue maître, alias, catalogue utilisateur et VTOC, ou comment z/OS retrouve un fichier à partir de son nom.
+head:
+  - tag: title
+    content: "Catalogue z/OS et VTOC : comment un fichier est retrouvé | Mainframe côté système"
 ---
 
 Tu écris `DSN=PROD.CLIENTS.FICHIER,DISP=SHR` et z/OS ouvre le bon fichier parmi des milliers de volumes. Ton JCL ne dit pourtant pas où il se trouve.
@@ -38,6 +41,10 @@ Le **catalogue maître** est le point d'entrée du système. Il contient surtout
 
 Ce découpage garde le catalogue maître petit et stable. Il limite aussi les dégâts : si le catalogue d'une application est endommagé, les autres continuent de fonctionner.
 
+:::note[Le troisième larron : le VVDS]
+Le schéma est simplifié. Un volume qui contient des fichiers VSAM ou gérés par SMS possède aussi un **VVDS** (*VSAM Volume Data Set*). Il garde les caractéristiques de ces fichiers, comme leurs classes SMS. Le catalogue utilisateur, appelé **BCS** dans la documentation, et le VVDS forment ensemble le catalogue au sens d'IBM. Pour ces fichiers, les trois structures doivent donc rester d'accord : BCS, VVDS et VTOC.
+:::
+
 ## Quand les deux annuaires se contredisent
 
 Le catalogue et la VTOC sont mis à jour séparément. Ils peuvent donc diverger.
@@ -68,9 +75,16 @@ C'est aussi pourquoi un `VOL=SER=` codé dans un JCL est souvent ignoré.
 
 Remplace `MONUSER` par ton user ID et `MONUSER.JCL` par un de tes fichiers :
 
+Ton alias et ton catalogue utilisateur :
+
 ```text
-TSO LISTCAT ENT('MONUSER') ALL        ton alias et ton catalogue utilisateur
-TSO LISTCAT ENT('MONUSER.JCL') ALL    le volume et les classes SMS
+TSO LISTCAT ENT('MONUSER') ALL
+```
+
+Le volume et les classes SMS d'un fichier :
+
+```text
+TSO LISTCAT ENT('MONUSER.JCL') ALL
 ```
 
 Dans ISPF 3.4, indique ensuite ton HLQ **et** ce volume. Sans volume, ISPF interroge le catalogue. Avec un volume, il lit la VTOC. C'est la façon la plus simple de comparer les deux annuaires.

@@ -1,6 +1,9 @@
 ---
 title: La vie d'un job, de SUBMIT à la purge
 description: Les phases d'un job sous JES2, et comment savoir pourquoi il attend ou à quel moment il a échoué.
+head:
+  - tag: title
+    content: "JES2 : la vie d'un job z/OS, de SUBMIT à la purge | Mainframe côté système"
 ---
 
 Tu tapes `SUBMIT`, puis tu regardes le résultat dans SDSF. Entre les deux, **JES2** (*Job Entry Subsystem 2*) a reçu ton job, l'a mis en file, l'a confié à z/OS et a rangé ses sorties.

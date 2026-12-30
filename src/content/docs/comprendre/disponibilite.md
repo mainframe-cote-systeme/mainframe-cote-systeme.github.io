@@ -1,6 +1,9 @@
 ---
 title: 3 h du matin, tout continue
 description: Du message de console au second site. Qui réagit quand un programme, un système ou un bâtiment tombe.
+head:
+  - tag: title
+    content: "Haute disponibilité z/OS : sysplex, ARM, SFM et GDPS | Mainframe côté système"
 ---
 
 À 3 h du matin, un sous-système s'arrête. À 3 h 01, il est reparti, et personne n'a été réveillé. À 8 h, les utilisateurs ne remarquent rien.
@@ -118,11 +121,13 @@ Avec une sauvegarde par jour envoyée sur un autre site, on peut perdre une jour
 | | Synchrone | Asynchrone |
 |---|---|---|
 | L'écriture est terminée quand… | les **deux** sites l'ont reçue | le **premier** site l'a reçue |
-| Perte possible | aucune, si la copie est à jour | quelques secondes |
+| Perte possible | aucune, si la copie est à jour | souvent quelques secondes, sans garantie |
 | Distance | limitée | très grande |
 | Chez IBM | Metro Mirror | Global Mirror |
 
 La limite de distance ne vient pas d'un mauvais produit, mais de la vitesse de la lumière. Dans une fibre, un signal met environ 1 milliseconde pour faire l'aller-retour sur 100 km. En synchrone, **chaque écriture** paie ce délai au minimum.
+
+En asynchrone, le retard dépend de la charge et du réseau. Si les écritures arrivent plus vite que la liaison ne peut les transmettre, il augmente. Le RPO est donc un objectif à surveiller, pas une promesse.
 
 **GDPS** est la solution d'IBM qui surveille ces copies et orchestre la bascule. Sa fonction **HyperSwap** permet de passer d'une baie de disques à l'autre sans arrêter les applications.
 
@@ -134,9 +139,16 @@ Si un programme efface la mauvaise table, la réplication recopie fidèlement l'
 
 Ces commandes affichent sans rien modifier. Tape-les dans SDSF, si tes droits le permettent :
 
+Les questions en attente de réponse :
+
 ```text
-/D R,L          les questions en attente de réponse
-/D XCF          les systèmes du sysplex
+/D R,L
+```
+
+Les systèmes du sysplex :
+
+```text
+/D XCF
 ```
 
 Si `D R,L` est refusée, le panneau `SR` de SDSF montre les mêmes questions, là encore selon tes droits. Ne réponds jamais à un message que tu ne connais pas.

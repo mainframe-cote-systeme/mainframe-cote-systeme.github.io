@@ -1,6 +1,9 @@
 ---
 title: Ton écran 3270 traverse deux réseaux
 description: Ports, TN3270 et VTAM. Le chemin entre ton émulateur et TSO, et la méthode pour trouver où il casse.
+head:
+  - tag: title
+    content: "Réseau z/OS : TCP/IP, TN3270, VTAM et ports | Mainframe côté système"
 ---
 
 Tu ouvres ton émulateur, tu tapes une adresse, et l'écran d'accueil s'affiche. Entre les deux, tu as traversé deux réseaux conçus à des époques différentes. Le second n'utilise même pas d'adresses IP.
@@ -95,9 +98,16 @@ Une distinction fait gagner du temps. Une connexion **refusée tout de suite** s
 
 ## À observer toi-même
 
+Les adresses du système :
+
 ```text
-TSO NETSTAT HOME                  les adresses du système
-TSO NETSTAT PORTLIST (PORT 23     à qui le port 23 est réservé
+TSO NETSTAT HOME
+```
+
+À qui le port 23 est réservé :
+
+```text
+TSO NETSTAT PORTLIST (PORT 23
 ```
 
 L'absence de parenthèse fermante est normale. Sous z/OS UNIX, les équivalents sont `netstat -h` et `netstat -o`.

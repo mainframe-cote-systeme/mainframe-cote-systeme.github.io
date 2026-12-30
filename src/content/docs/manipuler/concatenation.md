@@ -1,6 +1,9 @@
 ---
 title: Le premier trouvé gagne
 description: Une manipulation de dix minutes avec ISRDDN pour voir comment z/OS choisit entre plusieurs versions d'un même membre.
+head:
+  - tag: title
+    content: "ISRDDN et STEPLIB : l'ordre de recherche z/OS | Mainframe côté système"
 ---
 
 **Durée :** 10 minutes. **Accès requis :** ISPF. Tout est en lecture seule, et aucun job n'est soumis.

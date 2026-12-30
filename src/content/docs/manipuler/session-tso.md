@@ -1,6 +1,9 @@
 ---
 title: Ta session TSO est un job comme un autre
 description: Une manipulation de dix minutes pour voir sa propre session TSO du côté du système.
+head:
+  - tag: title
+    content: "Session TSO : l'observer avec SDSF et ISPF | Mainframe côté système"
 ---
 
 **Durée :** 10 minutes. **Accès requis :** ISPF et SDSF. Tout est en lecture seule, et aucun job n'est soumis.
