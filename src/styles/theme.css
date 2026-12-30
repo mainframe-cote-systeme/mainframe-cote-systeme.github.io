@@ -1,0 +1,11 @@
+/* Accent vert « terminal 3270 », décliné pour les thèmes sombre et clair. */
+:root {
+	--sl-color-accent-low: #0d2e1c;
+	--sl-color-accent: #1c7a48;
+	--sl-color-accent-high: #8fe3b0;
+}
+:root[data-theme='light'] {
+	--sl-color-accent-low: #d3f0df;
+	--sl-color-accent: #17663c;
+	--sl-color-accent-high: #0d3d24;
+}

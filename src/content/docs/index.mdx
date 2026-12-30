@@ -1,0 +1,36 @@
+---
+title: Mainframe côté système
+description: Comprendre l'ingénierie système z/OS, en français, quand on vient du développement.
+template: splash
+hero:
+  tagline: Tu sais écrire le JCL. Voici ce qui se passe dessous.
+  actions:
+    - text: Commencer par l'IPL
+      link: /comprendre/ipl/
+      icon: right-arrow
+    - text: Manipuler tout de suite
+      link: /manipuler/session-tso/
+      variant: minimal
+---
+
+import { LinkCard, CardGrid } from '@astrojs/starlight/components';
+
+Un développeur mainframe utilise z/OS. Un ingénieur système, ou *sysprog*, le fait fonctionner pour tout le monde : il l'installe, le paramètre, le corrige et le dépanne. Ce site explique ce second métier à partir de ce que tu connais déjà : JCL, COBOL, VSAM, CICS, Db2.
+
+## Comprendre
+
+<CardGrid>
+	<LinkCard title="L'IPL, un jeu de piste" href="/comprendre/ipl/" description="Comment z/OS démarre alors qu'il ne connaît encore aucun nom de fichier." />
+	<LinkCard title="La vie d'un job" href="/comprendre/vie-d-un-job/" description="De SUBMIT à la purge, et pourquoi un job attend sur une machine au repos." />
+	<LinkCard title="Un nom de fichier n'est pas une adresse" href="/comprendre/catalogue/" description="Catalogue et VTOC, deux annuaires qui peuvent se contredire." />
+	<LinkCard title="SMP/E expliqué avec Windows Update" href="/comprendre/smpe/" description="RECEIVE, APPLY, ACCEPT : installer un correctif et pouvoir revenir en arrière." />
+	<LinkCard title="Lire un refus RACF" href="/comprendre/racf/" description="Comment RACF décide, et ce que dit vraiment un message ICH408I." />
+	<LinkCard title="Lexique" href="/lexique/" description="Les termes anglais du métier et leur sens en français." />
+</CardGrid>
+
+## Manipuler
+
+<CardGrid>
+	<LinkCard title="Ta session TSO est un job comme un autre" href="/manipuler/session-tso/" description="Dix minutes sous ISPF pour voir ta propre session du côté du système." />
+	<LinkCard title="Le premier trouvé gagne" href="/manipuler/concatenation/" description="Voir avec ISRDDN comment z/OS choisit entre plusieurs versions d'un membre." />
+</CardGrid>
