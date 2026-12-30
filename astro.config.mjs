@@ -24,6 +24,7 @@ export default defineConfig({
 						'comprendre/reseau',
 						'comprendre/cics-db2',
 						'comprendre/diagnostic',
+						'comprendre/disponibilite',
 					],
 				},
 				{

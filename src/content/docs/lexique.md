@@ -105,6 +105,22 @@ Sur le terrain, on emploie presque toujours le terme anglais. Ce lexique couvre 
 | **SIT** (*System Initialization Table*) | table des paramètres d'une région CICS |
 | **TOR, AOR, FOR** | régions CICS spécialisées : terminaux, programmes, fichiers |
 
+## Exploitation et disponibilité
+
+| Terme | Sens |
+|---|---|
+| **ARM** (*Automatic Restart Manager*) | composant de z/OS qui relance un programme tombé |
+| **Coupling facility** | partition qui garde les verrous et données communs d'un Parallel Sysplex |
+| **GDPS** | solution d'IBM qui surveille les copies entre sites et orchestre la bascule |
+| **Ordonnanceur** | outil qui décide quand soumettre les jobs et dans quel ordre |
+| **Rolling IPL** | redémarrage des systèmes d'un sysplex un par un |
+| **RPO** (*Recovery Point Objective*) | quantité de données que l'on accepte de perdre |
+| **RTO** (*Recovery Time Objective*) | durée d'arrêt que l'on accepte |
+| **SFM** (*Sysplex Failure Management*) | gestion des systèmes du sysplex qui ne répondent plus |
+| **Sysplex** | groupe de systèmes z/OS qui coopèrent |
+| **WTO** (*Write To Operator*) | message envoyé à la console |
+| **WTOR** (*Write To Operator with Reply*) | message de console qui attend une réponse |
+
 ## Diagnostic
 
 | Terme | Sens |
